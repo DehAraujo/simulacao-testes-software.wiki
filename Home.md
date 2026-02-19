@@ -34,7 +34,7 @@ Testes aplicados:
 
 ---
 
-### 🪪 Exercício 02 – Validação de CPF
+### 📝 Exercício 02 – Validação de CPF
 
 Implementação de:
 
