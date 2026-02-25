@@ -1,4 +1,4 @@
-# 🪪 Exercício 02 – Sistema de Validação de CPF
+# 📘 Exercício 02 – Sistema de Validação de CPF
 
 Disciplina: Simulação e Teste de Software (CC8550)  
 Curso: Ciência da Computação – FEI  
