@@ -50,6 +50,23 @@ Testes aplicados:
 
 ---
 
+📝 Exercício 03 – Sistema de Cálculo de Frete
+
+Implementação de um sistema para:
+
+- Cálculo de frete baseado em faixas de peso
+- Aplicação de acréscimos por tipo de destino
+- Regra de frete grátis para pedidos acima de R$ 200,00
+- Tratamento de entradas inválidas (peso, destino e valor)
+
+Testes aplicados:
+
+- Particionamento em Classes de Equivalência
+- Análise de Valores Limite
+- Tabela de Decisão
+- Testes para entradas inválidas
+- Property-Based Testing com Hypothesis
+- Uso de parametrização e fixtures com pytest
 ## 🧪 Tecnologias Utilizadas
 
 - Python
