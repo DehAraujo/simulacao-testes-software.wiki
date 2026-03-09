@@ -14,6 +14,7 @@ def verificar(n):
     else:
         return "Zero"
 
+```
 <img width="633" height="497" alt="image" src="https://github.com/user-attachments/assets/f44c0a59-e9e5-48d9-b8cf-f2602d710763" />
 Complexidade Ciclomática
 
