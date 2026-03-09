@@ -1,7 +1,5 @@
 - [[Home]]
 
-- [[Simulação e Teste de Software (CC8550)]]
-
 - **Atividade 1: Sistema de Notas**
   - [[Exercício 01 : Sistema de Notas]]
 
