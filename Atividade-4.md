@@ -1,15 +1,12 @@
-- [[Home]]
+# Atividade 4 — Teste de Caixa-Branca
 
-- [[Exercício 01 : Sistema de Notas]]
+Esta atividade aplica técnicas de **teste estrutural (caixa-branca)**.
 
-- [[Exercício 02: Validação de CPF]]
+## Exercícios
 
-- [[Exercício 03: Cálculo de frete]]
-
-- [[Exercício 04: Teste de Caixa-Branca]]
-  - [[Exercício 4.1]]
-  - [[Exercício 4.2]]
-  - [[Exercício 4.3]]
-  - [[Exercício 4.4]]
-  - [[Exercício 4.5]]
-  - [[Exercício 4.6]]
+- [Exercício 4.1 — Caminhos Independentes](Exercício 4.1)
+- [Exercício 4.2 — Cobertura de Comandos e Ramos](Exercício 4.2)
+- [Exercício 4.3 — Cobertura de Condição](Exercício 4.3)
+- [Exercício 4.4 — Teste de Ciclo](Exercício 4.4)
+- [Exercício 4.5 — Ciclo Aninhado](Exercício 4.5)
+- [Exercício 4.6 — Exercício Integrador](Exercício 4.6)
