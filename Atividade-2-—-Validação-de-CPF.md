@@ -1,201 +1,151 @@
-# 📘 Exercício 03 – Sistema de Cálculo de Frete
+# 📘 Exercício 02 – Sistema de Validação de CPF
 
-**Disciplina:** Simulação e Teste de Software (CC8550)  
-**Professor:** Luciano Rossi  
-**Curso:** Ciência da Computação – Centro Universitário FEI  
-**Semestre:** 1º Semestre de 2026  
+Disciplina: Simulação e Teste de Software (CC8550)  
+Curso: Ciência da Computação – FEI  
+Professor: Luciano Rossi  
 
----
-
-# 📌 Objetivo
-
-Implementar e testar um sistema de cálculo de frete aplicando técnicas de **teste caixa-preta**, incluindo:
-
-- Classes de Equivalência  
-- Análise de Valor Limite  
-- Tabela de Decisão  
-- Property-Based Testing com Hypothesis  
+Baseado na Aula 02 – Teste de Unidade com pytest :contentReference[oaicite:1]{index=1}
 
 ---
 
-# 🚚 Especificação do Sistema
+## 🎯 Objetivo do Exercício
 
-## Regras de Cálculo
+Implementar um sistema completo de validação de CPF aplicando técnicas profissionais de teste unitário com pytest.
 
-### 📦 Peso
+O exercício inclui:
 
-- Até 1 kg → R$ 10,00  
-- De 1 kg a 5 kg → R$ 15,00  
-- De 5 kg a 20 kg → R$ 25,00  
-- Acima de 20 kg → **erro**
-- Peso zero ou negativo → **erro**
-
----
-
-### 🌎 Destino
-
-- Nacional mesma região → sem acréscimo  
-- Nacional outra região → +50%  
-- Internacional → +100%  
+- Validação de formato (11 dígitos)
+- Cálculo dos dígitos verificadores
+- Formatação de CPF
+- Testes automatizados utilizando boas práticas
 
 ---
 
-### 💰 Valor do Pedido
+## 📂 Estrutura do Projeto
 
-- Pedido acima de R$ 200,00 → **frete grátis**
+<img width="803" height="228" alt="image" src="https://github.com/user-attachments/assets/21009f25-dc64-40a6-9046-6ed0a9e830cd" />
 
----
-
-# 🧠 Técnicas de Teste Aplicadas
 
 ---
 
-# 1️⃣ Classes de Equivalência
-
-## 🔹 Parâmetro: Peso
-
-| Classe | Intervalo | Tipo |
-|--------|------------|------|
-| CE1 | peso ≤ 0 | Inválida |
-| CE2 | 0 < peso ≤ 1 | Válida |
-| CE3 | 1 < peso ≤ 5 | Válida |
-| CE4 | 5 < peso ≤ 20 | Válida |
-| CE5 | peso > 20 | Inválida |
 
 ---
 
-## 🔹 Parâmetro: Destino
+## 🧩 Funcionalidades Implementadas
 
-| Classe | Valor | Tipo |
-|--------|--------|------|
-| CE6 | mesma_regiao | Válida |
-| CE7 | outra_regiao | Válida |
-| CE8 | internacional | Válida |
-| CE9 | outro valor | Inválida |
+### 1️⃣ validar_cpf(cpf: str) -> bool
 
----
+Valida:
 
-## 🔹 Parâmetro: Valor do Pedido
+- Quantidade de dígitos (11)
+- Se todos os caracteres são numéricos
+- Se os dígitos verificadores estão corretos
+- Rejeita CPFs com todos dígitos iguais
 
-| Classe | Intervalo | Tipo |
-|--------|------------|------|
-| CE10 | valor ≤ 0 | Inválida |
-| CE11 | 0 < valor ≤ 200 | Válida |
-| CE12 | valor > 200 | Válida (frete grátis) |
+Retorna:
+- `True` se válido
+- `False` se inválido
 
 ---
 
-# 2️⃣ Análise de Valor Limite
+### 2️⃣ formatar_cpf(cpf: str) -> str
 
-## 📌 Fronteiras Identificadas
+Recebe CPF sem formatação:
 
-- 0 kg  
-- 1 kg  
-- 5 kg  
-- 20 kg  
-- 200 reais  
+"12345678901"
 
-## 📌 Valores Canônicos
+Retorna formatado:
 
-### Fronteira 1 kg
-- 0.9  
-- 1.0  
-- 1.1  
-
-### Fronteira 5 kg
-- 4.9  
-- 5.0  
-- 5.1  
-
-### Fronteira 20 kg
-- 19.9  
-- 20.0  
-- 20.1  
-
-### Fronteira 200 reais
-- 199.99  
-- 200.00  
-- 200.01  
+"123.456.789-01"
 
 ---
 
-# 3️⃣ Tabela de Decisão
 
-Condições consideradas:
-
-- Peso inválido?
-- Peso > 20?
-- Valor > 200?
-- Tipo de destino?
-
-| Regra | Peso inválido | Peso > 20 | Valor > 200 | Destino | Ação |
-|--------|---------------|------------|--------------|----------|-------|
-| R1 | Sim | - | - | - | Erro |
-| R2 | Não | Sim | - | - | Erro |
-| R3 | Não | Não | Sim | Qualquer | Frete = 0 |
-| R4 | Não | Não | Não | mesma_regiao | Frete base |
-| R5 | Não | Não | Não | outra_regiao | Base +50% |
-| R6 | Não | Não | Não | internacional | Base +100% |
+Lança `ValueError` se CPF for inválido.
 
 ---
 
-# 4️⃣ Property-Based Testing
+## 🧮 Algoritmo dos Dígitos Verificadores
 
-Framework utilizado: **Hypothesis**
+O cálculo segue a regra oficial:
 
-## ✅ Propriedades Verificadas
+1. Multiplicação sequencial decrescente
+2. Soma dos produtos
+3. Cálculo do resto da divisão por 11
+4. Regra:
+   - Resto < 2 → dígito = 0
+   - Caso contrário → 11 - resto
 
-### 🔹 Propriedade 1 – Frete nunca é negativo
-
----
-
-### 🔹 Propriedade 2 – Pedido acima de R$ 200 retorna frete zero
-
----
-
-### 🔹 Propriedade 3 – Outra região ≥ mesma região
+Processo repetido para o segundo dígito verificador.
 
 ---
 
-# 🧪 Estratégia de Teste
+## 🧪 Estratégia de Testes
 
-Foram implementados:
+Conforme requisitos da Aula 02 :contentReference[oaicite:2]{index=2}:
 
-- 5 testes de classes de equivalência
-- 9 testes de valores limite
-- 6 regras da tabela de decisão
-- 2 testes de entradas inválidas
-- 3 propriedades com Hypothesis
+### ✔ Princípios FIRST
 
-Execução:
+- Fast
+- Independent
+- Repeatable
+- Self-validating
+- Timely
 
-```bash
-python -m pytest -v
+---
 
+### ✔ Padrão AAA
+
+Cada teste segue:
+
+- Arrange
+- Act
+- Assert
+
+---
+
+### ✔ Fixtures
+
+Uso de fixtures para fornecer:
+
+- Lista de CPFs válidos
+- Lista de CPFs inválidos
+
+---
+
+### ✔ Parametrização
+
+Uso de:
+
+```python
+@pytest.mark.parametrize(...)
 ```
-<img width="716" height="188" alt="image" src="https://github.com/user-attachments/assets/b0ea926b-13c1-48e0-a8ab-3aaa7f26fc22" />
+---
+
+### ✔ Testes de Exceção
+
+Uso de:
+
+```python
+with pytest.raises(ValueError):
+```
 
 ---
 
-# 📚 Conceitos Aplicados
+## 🧪 Casos de Teste Cobertos
 
-- **Teste Caixa-Preta**
-- **Particionamento em Classes de Equivalência**
-- **Análise de Valor Limite**
-- **Tabela de Decisão**
-- **Property-Based Testing**
-- **Redução do problema da exaustividade**
+- CPF válido padrão  
+- CPF válido com zeros  
+- CPF inválido (dígitos errados)  
+- CPF com todos dígitos iguais  
+- CPF com menos de 11 dígitos  
+- CPF com mais de 11 dígitos  
+- CPF com letras  
+- CPF vazio  
+- CPF `None`  
+- Formatação válida  
+- Formatação inválida (exceção)  
 
----
+--- 
 
-# 🎯 Conclusão
 
-A aplicação das técnicas de teste caixa-preta permitiu:
-
-- Redução significativa do número de testes  
-- Alta cobertura comportamental  
-- Validação sistemática das regras de negócio  
-- Identificação de possíveis erros em fronteiras  
-- Verificação de propriedades universais do sistema  
-
-O uso do **Hypothesis** complementou os testes tradicionais, aumentando a robustez e a confiabilidade da validação.
