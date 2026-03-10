@@ -49,3 +49,21 @@ O par def-uso da variável desconto (definida na linha 4 e usada na linha 5) oco
 Quando cliente_vip é False, esse bloco não é executado, portanto a definição e uso de desconto não ocorre.
 Embora a cobertura de ramos teste a condição cliente_vip como True e False, não garante que o par def-uso da variável desconto seja sempre coberto.
 Logo, existe pelo menos um par def-uso que não é coberto apenas pela cobertura de ramos.
+
+# Função de teste para cobrir def-uso e ramos
+def teste_calcular_desconto():
+    casos = [
+        {"cliente_vip": True, "valor": 100, "resultado_esperado": 90},
+        {"cliente_vip": False, "valor": 100, "resultado_esperado": 100},
+    ]
+    
+    for caso in casos:
+        resultado = calcular_desconto(caso["cliente_vip"], caso["valor"])
+        assert resultado == caso["resultado_esperado"], (
+            f"Falha: cliente_vip={caso['cliente_vip']}, "
+            f"valor={caso['valor']}, esperado={caso['resultado_esperado']}, obtido={resultado}"
+        )
+    print("Todos os testes passaram!")
+
+# Executa os testes
+teste_calcular_desconto()
