@@ -1,13 +1,17 @@
+```
+
 # Exercício 4 – Teste de Ciclo
 
-## Código
-```python
+## 1. Código
+
+python
 def somar_ate(n):
     soma = 0
     for i in range(n):
         soma += i
     return soma
 
+```
 ## 2. Complexidade Ciclomática (V(G))
 
 Fórmula:
