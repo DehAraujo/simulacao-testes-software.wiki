@@ -17,6 +17,8 @@ def analisar(numeros):
     return "Abaixo"
 
 ```
+<img width="694" height="561" alt="image" src="https://github.com/user-attachments/assets/c396e87c-7e41-4897-b96f-ff926ba36b5e" />
+
 ## 2. Complexidade Ciclomática V(G)
 
 **Número de decisões:**
