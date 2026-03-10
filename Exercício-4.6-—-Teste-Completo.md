@@ -75,7 +75,7 @@ V(G) = 5 + 1 = 6
 | `return "Acima"` | `[6,6]`                  |
 | `return "Abaixo"`| `[6,6]`, `[-1]`, `[5]`  |
 
-# Cobertura de Ramos (C1)
+## Cobertura de Ramos (C1)
 
 Cada decisão precisa ocorrer como **True** e **False**.
 
