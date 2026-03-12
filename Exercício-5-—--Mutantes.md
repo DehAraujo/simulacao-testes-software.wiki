@@ -1,58 +1,79 @@
-# Tabela – Resultado da Análise de Mutação
+# Exercício 5 – Testes de Mutação
+
+Disciplina: **Simulação e Teste de Software (CC8550)**  
+Professor: **Prof. Luciano Rossi**  
+Curso: **Ciência da Computação – Centro Universitário FEI**  
+Semestre: **1º Semestre de 2026**
+
+---
+
+# Objetivo
+
+O objetivo deste exercício é aplicar **testes de mutação (mutation testing)** para avaliar a qualidade de uma suíte de testes.
+
+O teste de mutação é uma técnica de **teste estrutural (white-box)** que consiste em introduzir pequenas alterações no código (mutantes) e verificar se os testes existentes conseguem detectar essas alterações.
+
+Se um teste falha ao executar um mutante, dizemos que o mutante foi **morto**. Caso os testes não detectem a alteração, o mutante **sobreviveu**, indicando possíveis falhas na suíte de testes.
+
+---
+
+# Estrutura do Projeto
+
+<img width="723" height="534" alt="image" src="https://github.com/user-attachments/assets/eeae5a16-7dfc-4737-b193-05680f693978" />
+
+---
+
+
+---
+
+# Funções Testadas
+
+As seguintes funções foram utilizadas para o exercício:
+
+- Classificação de números
+- Cálculo de fatorial
+- Maior entre dois números
+- Média de uma lista de números
+- Verificação de número primo
+
+Cada função possui uma suíte de **testes unitários implementados com pytest**.
+
+---
+
+# Mutação Manual
+
+Foram criados **10 mutantes manualmente**, modificando operadores no código para simular erros comuns de programação.
+
+## Resultados
 
 | Função | Mutante | Alteração | Testes executados | Testes que falharam | Status |
-|------|------|-----------|------------------|-------------------|--------|
-| classificar | M1 | < → > | 15 | 14 | morto |
-| classificar | M2 | > → >= | 15 | 15 | morto |
-| fatorial | M3 | < → <= | 16 | 1 | morto |
-| fatorial | M4 | *= → += | 16 | 9 | morto |
-| maior | M5 | > → < | 24 | 19 | morto |
-| maior | M6 | > → >= | 24 | 0 | vivo |
-| media | M7 | < → <= | 15 | 1 | morto |
-| media | M8 | + → - | 15 | 9 | morto |
-| primo | M9 | <= → >= | 30 | 11 | morto |
-| primo | M10 | += → *= | 30 | 18 | morto |
+|------|------|------|------|------|------|
+| classificar | M1 | `< → >` | 15 | 14 | morto |
+| classificar | M2 | `> → >=` | 15 | 15 | morto |
+| fatorial | M3 | `< → <=` | 16 | 1 | morto |
+| fatorial | M4 | `*= → +=` | 16 | 9 | morto |
+| maior | M5 | `> → <` | 24 | 19 | morto |
+| maior | M6 | `> → >=` | 24 | 0 | vivo |
+| media | M7 | `< → <=` | 15 | 1 | morto |
+| media | M8 | `+ → -` | 15 | 9 | morto |
+| primo | M9 | `<= → >=` | 30 | 11 | morto |
+| primo | M10 | `+= → *=` | 30 | 18 | morto |
 
-
-## Mutation Score
+### Mutation Score (Mutação Manual)
 
 Mutantes mortos: **9**  
-Mutantes vivos: **1**  
-Mutantes equivalentes: **0**  
-Total de mutantes: **10**
+Mutantes totais: **10**
 
-### Fórmula
 
-$$
-Mutation\ Score = \frac{Mutantes\ mortos}{Mutantes\ totais - Mutantes\ equivalentes} * 100
-$$
-
-### Cálculo
-
-$$
-Mutation\ Score = \frac{9}{10 - 0}
-$$
-
-$$
-Mutation\ Score = \frac{9}{10} = 0.9 = 90\%
-$$
-
-**Resultado:** A suíte de testes matou **9 dos 10 mutantes**, com **0 mutantes equivalentes**, resultando em um **Mutation Score de 90%**.
 ---
-## Mutation Score
 
-$$
-Mutation\ Score = \frac{Mutantes\ mortos}{Mutantes\ totais}
-$$
+# Mutação Automática (Mutmut)
 
-$$
-Mutation\ Score = \frac{9}{10} = 0.9 = 90\%
-$$
+Foi utilizada a ferramenta **mutmut** para gerar mutantes automaticamente no código.
 
-**Resultado:** A suíte de testes matou **9 dos 10 mutantes**, resultando em um **Mutation Score de 90%**.
-<img width="657" height="146" alt="image" src="https://github.com/user-attachments/assets/496883c5-4ec9-4f8b-9f9d-965e0c23b424" />
+O mutmut cria diversas variações do código e executa os testes para verificar se os mutantes são detectados.
 
-## Resultado do Mutmut
+## Resultados
 
 | Função | Mutantes | Mortos | Sobreviventes | Timeout |
 |------|------|------|------|------|
@@ -62,152 +83,51 @@ $$
 | media | 16 | 8 | 8 | 0 |
 | primo | 27 | 21 | 5 | 1 |
 
-Mutation Score = 51 / 71 = **71.8%**
+Total de mutantes gerados: **71**
 
-<img width="1060" height="372" alt="image" src="https://github.com/user-attachments/assets/4ed8ec24-ec4f-4e8a-869e-9a4f47540c52" />
----
+- Mutantes mortos: **51**
+- Mutantes sobreviventes: **19**
+- Timeout: **1**
 
-<img width="616" height="559" alt="image" src="https://github.com/user-attachments/assets/b34a77af-7059-4cb7-8679-8ec504d0afc1" />
+### Mutation Score (Mutmut)
 
---- 
-
-# Comparação – Função Original vs Mutantes 
-
-## Comparação – Função Classificador
-
-| Entrada | Esperado | Original | Mutante 1 `< → >`| Mutante 2 `> → >=` |
-|--------|----------|----------|-----------|-----------|
-| -5 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -8 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -12 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -100 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -0.9 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -0.1 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| -10000 | negativo | negativo ✔ | zero ❌ | positivo ❌ |
-| 0 | zero | zero ✔ | zero ✔ | positivo ❌ |
-| 0.0001 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 0.01 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 0.5 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 1 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 10000 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 500 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
-| 600 | positivo | positivo ✔ | negativo ❌ | negativo ❌ |
 
 ---
 
-## Comparação – Função Fatorial
+# Comparação das Abordagens
 
-| Entrada | Esperado | Original | Mutante 1 `< → <=` | Mutante 2 `*=  → +=` |
-|--------|----------|----------|----------------|---------------|
-| 0 | 1 | 1 ✔ | erro ❌ | 1 ✔ |
-| 1 | 1 | 1 ✔ | 1 ✔ | 1 ✔ |
-| 2 | 2 | 2 ✔ | 2 ✔ | 1 ❌ |
-| 3 | 6 | 6 ✔ | 6 ✔ | 1 ❌ |
-| 4 | 24 | 24 ✔ | 24 ✔ | 1 ❌ |
-| 5 | 120 | 120 ✔ | 120 ✔ | 1 ❌ |
-| 6 | 720 | 720 ✔ | 720 ✔ | 1 ❌ |
-| 7 | 5040 | 5040 ✔ | 5040 ✔ | 1 ❌ |
-| 8 | 40320 | 40320 ✔ | 40320 ✔ | 1 ❌ |
-| 9 | 362880 | 362880 ✔ | 362880 ✔ | 1 ❌ |
-| 10 | 3628800 | 3628800 ✔ | 3628800 ✔ | 1 ❌ |
-| -1 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -4 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -5 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -7 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -10 | erro | erro ✔ | erro ✔ | erro ✔ |
+| Abordagem | Mutantes | Mortos | Mutation Score |
+|------|------|------|------|
+| Mutação Manual | 10 | 9 | 90% |
+| Mutmut | 71 | 51 | 71.8% |
+
+A mutação manual permite analisar mutações específicas no código, enquanto a mutação automática gera uma quantidade maior de mutantes e revela cenários adicionais que podem não ter sido considerados manualmente.
 
 ---
 
-## Comparação – Função Maior
+# Como Executar
 
-| Entrada (a,b) | Esperado | Original | Mutante 1 `> → <` | Mutante 2 `> → >=` |
-|---------------|----------|----------|-----------|-----------|
-| (2,5) | 5 | 5 ✔ | 2 ❌ | 5 ✔ |
-| (1,0) | 1 | 1 ✔ | 0 ❌ | 1 ✔ |
-| (6,9) | 9 | 9 ✔ | 6 ❌ | 9 ✔ |
-| (7,3) | 7 | 7 ✔ | 3 ❌ | 7 ✔ |
-| (0,2) | 2 | 2 ✔ | 0 ❌ | 2 ✔ |
-| (10,3) | 10 | 10 ✔ | 3 ❌ | 10 ✔ |
-| (12,15) | 15 | 15 ✔ | 12 ❌ | 15 ✔ |
-| (20,11) | 20 | 20 ✔ | 11 ❌ | 20 ✔ |
-| (30,40) | 40 | 40 ✔ | 30 ❌ | 40 ✔ |
-| (-2,-5) | -2 | -2 ✔ | -5 ❌ | -2 ✔ |
-| (-15,-10) | -10 | -10 ✔ | -15 ❌ | -10 ✔ |
-| (-20,-30) | -20 | -20 ✔ | -30 ❌ | -20 ✔ |
-| (-50,-25) | -25 | -25 ✔ | -50 ❌ | -25 ✔ |
-| (-3,5) | 5 | 5 ✔ | -3 ❌ | 5 ✔ |
-| (-2,5) | 5 | 5 ✔ | -2 ❌ | 5 ✔ |
-| (-1,3) | 3 | 3 ✔ | -1 ❌ | 3 ✔ |
-| (-6,9) | 9 | 9 ✔ | -6 ❌ | 9 ✔ |
-| (-10,2) | 2 | 2 ✔ | -10 ❌ | 2 ✔ |
-| (4,-8) | 4 | 4 ✔ | -8 ❌ | 4 ✔ |
-| (7,7) | 7 | 7 ✔ | 7 ✔ | 7 ✔ |
-| (5,5) | 5 | 5 ✔ | 5 ✔ | 5 ✔ |
-| (0,0) | 0 | 0 ✔ | 0 ✔ | 0 ✔ |
-| (-5,-5) | -5 | -5 ✔ | -5 ✔ | -5 ✔ |
-| (-10,-10) | -10 | -10 ✔ | -10 ✔ | -10 ✔ |
+## Instalar dependências
+
+pip install pytest mutmut
+
+
+## Executar mutação com mutmut
+
+
+## Ver resultados
+
+mutmut results
+
 
 ---
 
-# Comparação – Função Média
+# Conclusão
 
-| Entrada | Esperado | Original | Mutante 1 (`<=`) | Mutante 2 (`-`) |
-|--------|---------|---------|------------------|----------------|
-| [2,2] | 2 | 2 ✔ | 2 ✔ | -2 ❌ |
-| [4,6] | 5 | 5 ✔ | 5 ✔ | -5 ❌ |
-| [10,20] | 15 | 15 ✔ | 15 ✔ | -15 ❌ |
-| [5,7,9] | 7 | 7 ✔ | 7 ✔ | -7 ❌ |
-| [0,0] | 0 | 0 ✔ | erro ❌ | 0 ✔ |
-| [1,1,2] | 1.33 | 1.33 ✔ | 1.33 ✔ | -1.33 ❌ |
-| [5,5,5] | 5 | 5 ✔ | 5 ✔ | -5 ❌ |
-| [100,300] | 200 | 200 ✔ | 200 ✔ | -200 ❌ |
-| [4,6,8] | 6 | 6 ✔ | 6 ✔ | -6 ❌ |
-| [10,18] | 14 | 14 ✔ | 14 ✔ | -14 ❌ |
-| [] | erro | erro ✔ | erro ✔ | erro ✔ |
-| [-1,5] | erro | erro ✔ | erro ✔ | erro ✔ |
-| [-2,3] | erro | erro ✔ | erro ✔ | erro ✔ |
-| [-5,10] | erro | erro ✔ | erro ✔ | erro ✔ |
-| [-7,7] | erro | erro ✔ | erro ✔ | erro ✔ |
+A análise de mutação permitiu avaliar a eficácia da suíte de testes desenvolvida para as funções do projeto.
 
----
+Na mutação manual, a maioria dos mutantes foi detectada pelos testes, resultando em um **Mutation Score de 90%**, indicando boa cobertura para os cenários considerados.
 
-# Comparação – Função Primo
+Já utilizando a ferramenta **mutmut**, foram gerados mais mutantes automaticamente, resultando em um **Mutation Score de aproximadamente 71.8%**. Esse resultado mostra que ainda existem mutantes sobreviventes, indicando oportunidades de melhoria na suíte de testes.
 
-| Entrada | Esperado | Original | Mutante 1 (`>=`) | Mutante 2 (`*=1`) |
-|--------|---------|---------|------------------|------------------|
-| 2 | True | True ✔ | False ❌ | erro ❌ |
-| 3 | True | True ✔ | False ❌ | erro ❌ |
-| 5 | True | True ✔ | False ❌ | erro ❌ |
-| 7 | True | True ✔ | False ❌ | erro ❌ |
-| 11 | True | True ✔ | False ❌ | erro ❌ |
-| 13 | True | True ✔ | False ❌ | erro ❌ |
-| 17 | True | True ✔ | False ❌ | erro ❌ |
-| 19 | True | True ✔ | False ❌ | erro ❌ |
-| 23 | True | True ✔ | False ❌ | erro ❌ |
-| 29 | True | True ✔ | False ❌ | erro ❌ |
-| 0 | False | False ✔ | False ❌ | False ✔ |
-| 1 | False | False ✔ | False ✔ | False ✔ |
-| 4 | False | False ✔ | False ✔ | erro ❌ |
-| 6 | False | False ✔ | False ✔ | erro ❌ |
-| 8 | False | False ✔ | False ✔ | erro ❌ |
-| 9 | False | False ✔ | False ✔ | erro ❌ |
-| 10 | False | False ✔ | False ✔ | erro ❌ |
-| 12 | False | False ✔ | False ✔ | erro ❌ |
-| 14 | False | False ✔ | False ✔ | erro ❌ |
-| 15 | False | False ✔ | False ✔ | erro ❌ |
-| -1 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -2 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -3 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -4 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -5 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -7 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -15 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -25 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -100 | erro | erro ✔ | erro ✔ | erro ✔ |
-| -120 | erro | erro ✔ | erro ✔ | erro ✔ |
-
----
-
-
-
-
+Dessa forma, a análise de mutação demonstrou ser uma técnica eficaz para identificar fraquezas nos testes e melhorar a qualidade do software.
