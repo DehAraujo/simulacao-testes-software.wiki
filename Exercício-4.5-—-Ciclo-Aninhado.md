@@ -8,6 +8,10 @@ def percorrer_matriz(m, n):
             print(f"Posicao ({i}, {j})")
 
 ```
+## 1. Grafo de Fluxo de Controle (GFC)
+
+<img width="436" height="466" alt="image" src="https://github.com/user-attachments/assets/5bb65c06-ca13-4807-b2a5-eb45dcf8f051" />
+
 
 ## 2. Complexidade Ciclomática (V(G))
 
@@ -35,8 +39,8 @@ Portanto, a complexidade ciclomática é **3**.
 
 | Caminho    | Descrição                            | Fluxo de Nós           |
 |------------|------------------------------------|------------------------|
-| Caminho 1  | Laços ignorados                    | 1 → 2 → 5              |
-| Caminho 2  | Apenas laço interno executa        | 1 → 2 → 3 → 2 → 5      |
+| Caminho 1  | Laços ignorados                    | I → 2 → 5              |
+| Caminho 2  | Apenas laço interno executa        | I → 2 → 3 → 2 → 5      |
 | Caminho 3  | Ambos os laços executam            | 1 → 2 → 3 → 4 → 3 → 2 → 5 |
 
 ## 4. Cenários de Teste e Execução do print
