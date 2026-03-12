@@ -50,8 +50,26 @@ Mutation\ Score = \frac{9}{10} = 0.9 = 90\%
 $$
 
 **Resultado:** A suíte de testes matou **9 dos 10 mutantes**, resultando em um **Mutation Score de 90%**.
+<img width="657" height="146" alt="image" src="https://github.com/user-attachments/assets/496883c5-4ec9-4f8b-9f9d-965e0c23b424" />
 
+## Resultado do Mutmut
+
+| Função | Mutantes | Mortos | Sobreviventes | Timeout |
+|------|------|------|------|------|
+| classificador_de_numeros | 10 | 10 | 0 | 0 |
+| fatorial | 17 | 12 | 5 | 0 |
+| maior | 1 | 0 | 1 | 0 |
+| media | 16 | 8 | 8 | 0 |
+| primo | 27 | 21 | 5 | 1 |
+
+Mutation Score = 51 / 71 = **71.8%**
+
+<img width="1060" height="372" alt="image" src="https://github.com/user-attachments/assets/4ed8ec24-ec4f-4e8a-869e-9a4f47540c52" />
 ---
+
+<img width="616" height="559" alt="image" src="https://github.com/user-attachments/assets/b34a77af-7059-4cb7-8679-8ec504d0afc1" />
+
+--- 
 
 # Comparação – Função Original vs Mutantes 
 
