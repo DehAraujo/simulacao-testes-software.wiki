@@ -39,9 +39,9 @@ Portanto, a complexidade ciclomática é **3**.
 
 | Caminho    | Descrição                            | Fluxo de Nós           |
 |------------|------------------------------------|------------------------|
-| Caminho 1  | Laços ignorados                    | I → 2 → 5 → F            |
-| Caminho 2  | Apenas laço interno executa        | I → 2 → 3 → 2 → 5 → F      |
-| Caminho 3  | Ambos os laços executam            | I → 2 → 3 → 4 → 3 → 2 → 5 → F |
+| Caminho 1  | Laços ignorados                    | I → 2 → F            |
+| Caminho 2  | Apenas laço interno executa        | I → 2 → 3 → 2 → F      |
+| Caminho 3  | Ambos os laços executam            | I → 2 → 3 → 4 → 3 → 2 → F |
 
 ## 4. Cenários de Teste e Execução do print
 
