@@ -1,79 +1,78 @@
-# Exercício 5 – Testes de Mutação
+# 🧪 Exercício 5 – Testes de Mutação
 
-Disciplina: **Simulação e Teste de Software (CC8550)**  
-Professor: **Prof. Luciano Rossi**  
-Curso: **Ciência da Computação – Centro Universitário FEI**  
-Semestre: **1º Semestre de 2026**
+📚 Disciplina: **Simulação e Teste de Software (CC8550)**  
+👨‍🏫 Professor: **Prof. Luciano Rossi**  
+🎓 Curso: **Ciência da Computação – Centro Universitário FEI**  
+📅 Semestre: **1º Semestre de 2026**
 
 ---
 
-# Objetivo
+# 🎯 Objetivo
 
 O objetivo deste exercício é aplicar **testes de mutação (mutation testing)** para avaliar a qualidade de uma suíte de testes.
 
-O teste de mutação é uma técnica de **teste estrutural (white-box)** que consiste em introduzir pequenas alterações no código (mutantes) e verificar se os testes existentes conseguem detectar essas alterações.
+O teste de mutação é uma técnica de **teste estrutural (white-box)** que consiste em introduzir pequenas alterações no código (**mutantes**) e verificar se os testes existentes conseguem detectar essas alterações.
+
+- ☠️ **Mutante morto** → os testes detectaram o erro  
+- 🧬 **Mutante sobrevivente** → os testes não detectaram o erro
 
 Se um teste falha ao executar um mutante, dizemos que o mutante foi **morto**. Caso os testes não detectem a alteração, o mutante **sobreviveu**, indicando possíveis falhas na suíte de testes.
 
 ---
 
-# Estrutura do Projeto
+# 📁 Estrutura do Projeto
 
 <img width="723" height="534" alt="image" src="https://github.com/user-attachments/assets/eeae5a16-7dfc-4737-b193-05680f693978" />
 
 ---
 
-
----
-
-# Funções Testadas
+# 🔧 Funções Testadas
 
 As seguintes funções foram utilizadas para o exercício:
 
-- Classificação de números
-- Cálculo de fatorial
-- Maior entre dois números
-- Média de uma lista de números
-- Verificação de número primo
+- 🔢 Classificação de números
+- ➗ Cálculo de fatorial
+- 📊 Maior entre dois números
+- 📈 Média de uma lista de números
+- 🔍 Verificação de número primo
 
 Cada função possui uma suíte de **testes unitários implementados com pytest**.
 
 ---
 
-# Mutação Manual
+# ✏️ Mutação Manual
 
 Foram criados **10 mutantes manualmente**, modificando operadores no código para simular erros comuns de programação.
 
-## Resultados
+## 📊 Resultados
 
 | Função | Mutante | Alteração | Testes executados | Testes que falharam | Status |
 |------|------|------|------|------|------|
-| classificar | M1 | `< → >` | 15 | 14 | morto |
-| classificar | M2 | `> → >=` | 15 | 15 | morto |
-| fatorial | M3 | `< → <=` | 16 | 1 | morto |
-| fatorial | M4 | `*= → +=` | 16 | 9 | morto |
-| maior | M5 | `> → <` | 24 | 19 | morto |
-| maior | M6 | `> → >=` | 24 | 0 | vivo |
-| media | M7 | `< → <=` | 15 | 1 | morto |
-| media | M8 | `+ → -` | 15 | 9 | morto |
-| primo | M9 | `<= → >=` | 30 | 11 | morto |
-| primo | M10 | `+= → *=` | 30 | 18 | morto |
+| classificar | M1 | `< → >` | 15 | 14 | ☠️ morto |
+| classificar | M2 | `> → >=` | 15 | 15 | ☠️ morto |
+| fatorial | M3 | `< → <=` | 16 | 1 | ☠️ morto |
+| fatorial | M4 | `*= → +=` | 16 | 9 | ☠️ morto |
+| maior | M5 | `> → <` | 24 | 19 | ☠️ morto |
+| maior | M6 | `> → >=` | 24 | 0 | 🧬 vivo |
+| media | M7 | `< → <=` | 15 | 1 | ☠️ morto |
+| media | M8 | `+ → -` | 15 | 9 | ☠️ morto |
+| primo | M9 | `<= → >=` | 30 | 11 | ☠️ morto |
+| primo | M10 | `+= → *=` | 30 | 18 | ☠️ morto |
 
-### Mutation Score (Mutação Manual)
+### 📈 Mutation Score (Mutação Manual)
 
 Mutantes mortos: **9**  
 Mutantes totais: **10**
 
-
 ---
 
-# Mutação Automática (Mutmut)
+# 🤖 Mutação Automática (Mutmut)
 
 Foi utilizada a ferramenta **mutmut** para gerar mutantes automaticamente no código.
 
 O mutmut cria diversas variações do código e executa os testes para verificar se os mutantes são detectados.
 
-## Resultados
+## 📊 Resultados
 
 | Função | Mutantes | Mortos | Sobreviventes | Timeout |
 |------|------|------|------|------|
@@ -85,49 +84,55 @@ O mutmut cria diversas variações do código e executa os testes para verificar
 
 Total de mutantes gerados: **71**
 
-- Mutantes mortos: **51**
-- Mutantes sobreviventes: **19**
-- Timeout: **1**
+- ☠️ Mutantes mortos: **51**
+- 🧬 Mutantes sobreviventes: **19**
+- ⏱️ Timeout: **1**
 
-### Mutation Score (Mutmut)
-
+### 📈 Mutation Score (Mutmut)
 
 ---
 
-# Comparação das Abordagens
+# ⚖️ Comparação das Abordagens
 
 | Abordagem | Mutantes | Mortos | Mutation Score |
 |------|------|------|------|
-| Mutação Manual | 10 | 9 | 90% |
-| Mutmut | 71 | 51 | 71.8% |
+| ✏️ Mutação Manual | 10 | 9 | **90%** |
+| 🤖 Mutmut | 71 | 51 | **71.8%** |
 
 A mutação manual permite analisar mutações específicas no código, enquanto a mutação automática gera uma quantidade maior de mutantes e revela cenários adicionais que podem não ter sido considerados manualmente.
 
 ---
 
-# Como Executar
+# ⚙️ Como Executar
 
 ## Instalar dependências
 
+```bash
 pip install pytest mutmut
+
+```
+## Executar testes
+
+pytest
 
 
 ## Executar mutação com mutmut
 
 
+PYTHONPATH=src mutmut run
+
 ## Ver resultados
+
 
 mutmut results
 
 
----
-
-# Conclusão
+# 🧾 Conclusão
 
 A análise de mutação permitiu avaliar a eficácia da suíte de testes desenvolvida para as funções do projeto.
 
-Na mutação manual, a maioria dos mutantes foi detectada pelos testes, resultando em um **Mutation Score de 90%**, indicando boa cobertura para os cenários considerados.
+Na mutação manual, a maioria dos mutantes foi detectada pelos testes, resultando em um Mutation Score de 90%, indicando boa cobertura para os cenários considerados.
 
-Já utilizando a ferramenta **mutmut**, foram gerados mais mutantes automaticamente, resultando em um **Mutation Score de aproximadamente 71.8%**. Esse resultado mostra que ainda existem mutantes sobreviventes, indicando oportunidades de melhoria na suíte de testes.
+Já utilizando a ferramenta mutmut, foram gerados mais mutantes automaticamente, resultando em um Mutation Score de aproximadamente 71.8%. Esse resultado mostra que ainda existem mutantes sobreviventes, indicando oportunidades de melhoria na suíte de testes.
 
 Dessa forma, a análise de mutação demonstrou ser uma técnica eficaz para identificar fraquezas nos testes e melhorar a qualidade do software.
