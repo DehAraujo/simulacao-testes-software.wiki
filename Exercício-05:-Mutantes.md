@@ -13,6 +13,44 @@
 | primo | M9 | <= → >= | 30 | 11 | morto |
 | primo | M10 | += → *= | 30 | 18 | morto |
 
+
+## Mutation Score
+
+Mutantes mortos: **9**  
+Mutantes vivos: **1**  
+Mutantes equivalentes: **0**  
+Total de mutantes: **10**
+
+### Fórmula
+
+$$
+Mutation\ Score = \frac{Mutantes\ mortos}{Mutantes\ totais - Mutantes\ equivalentes} * 100
+$$
+
+### Cálculo
+
+$$
+Mutation\ Score = \frac{9}{10 - 0}
+$$
+
+$$
+Mutation\ Score = \frac{9}{10} = 0.9 = 90\%
+$$
+
+**Resultado:** A suíte de testes matou **9 dos 10 mutantes**, com **0 mutantes equivalentes**, resultando em um **Mutation Score de 90%**.
+---
+## Mutation Score
+
+$$
+Mutation\ Score = \frac{Mutantes\ mortos}{Mutantes\ totais}
+$$
+
+$$
+Mutation\ Score = \frac{9}{10} = 0.9 = 90\%
+$$
+
+**Resultado:** A suíte de testes matou **9 dos 10 mutantes**, resultando em um **Mutation Score de 90%**.
+
 ---
 
 # Comparação – Função Original vs Mutantes 
