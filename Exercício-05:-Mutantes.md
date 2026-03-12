@@ -1,4 +1,4 @@
-# Comparação – Função Original vs Mutantes 
+# Tabela – Resultado da Análise de Mutação
 
 | Função | Mutante | Alteração | Testes executados | Testes que falharam | Status |
 |------|------|-----------|------------------|-------------------|--------|
@@ -14,6 +14,8 @@
 | primo | M10 | += → *= | 30 | 18 | morto |
 
 ---
+
+# Comparação – Função Original vs Mutantes 
 
 ## Comparação – Função Classificador
 
