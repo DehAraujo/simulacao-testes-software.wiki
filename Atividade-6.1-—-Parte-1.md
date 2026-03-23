@@ -1,4 +1,4 @@
-# 🧪 Parte 1 — Testes de Unidade
+# 🔗 Parte 1 — Testes de Unidade
 
 Esta etapa da atividade tem como objetivo testar a classe **Calculadora** de forma isolada, sem depender da implementação real do repositório.
 
