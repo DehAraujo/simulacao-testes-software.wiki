@@ -1,4 +1,4 @@
-# 🔗 Parte 2 — Testes de Integração com Repositório Real
+#  Parte 2 — Testes de Integração com Repositório Real
 
 Esta etapa da atividade tem como objetivo testar a integração entre os módulos:
 
@@ -9,7 +9,7 @@ Diferente dos testes de unidade, aqui é utilizada a implementação real do rep
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 Verificar se os componentes do sistema funcionam corretamente em conjunto, garantindo:
 
@@ -19,9 +19,9 @@ Verificar se os componentes do sistema funcionam corretamente em conjunto, garan
 
 ---
 
-## 🧪 Testes Implementados
+##  Testes Implementados
 
-### 🔹 3.1 Operações Sequenciais
+###  3.1 Operações Sequenciais
 
 Verifica se múltiplas operações encadeadas produzem o resultado correto.
 
