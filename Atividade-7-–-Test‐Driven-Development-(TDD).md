@@ -43,10 +43,10 @@ Garantir que todas as funcionalidades do sistema sejam desenvolvidas com base em
 
 Os testes foram implementados utilizando `unittest`.
 
-✔ Cada funcionalidade foi criada seguindo TDD  
-✔ Primeiro o teste foi escrito (RED)  
-✔ Depois o código mínimo foi implementado (GREEN)  
-✔ Por fim, melhorias foram aplicadas (REFACTOR)  
+- Cada funcionalidade foi criada seguindo TDD  
+- Primeiro o teste foi escrito (RED)  
+- Depois o código mínimo foi implementado (GREEN)  
+- Por fim, melhorias foram aplicadas (REFACTOR)  
 
 Exemplo:
 
