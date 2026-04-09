@@ -1,12 +1,12 @@
-# 🔗 Parte 1 — Testes de Unidade
+#  Parte 1 — Testes de Unidade
 
 Esta etapa da atividade tem como objetivo testar a classe **Calculadora** de forma isolada, sem depender da implementação real do repositório.
 
-📄 Conforme especificado na atividade 
+ Conforme especificado na atividade 
 
 ---
 
-## 🎯 Objetivo
+##  Objetivo
 
 Validar o comportamento da calculadora em diferentes cenários, garantindo:
 
@@ -16,7 +16,7 @@ Validar o comportamento da calculadora em diferentes cenários, garantindo:
 
 ---
 
-## 🧩 Estratégia
+##  Estratégia
 
 Foi utilizado um **stub (MagicMock)** para simular o repositório:
 
@@ -31,7 +31,7 @@ Isso permite testar apenas a lógica da calculadora.
 
 ---
 
-## 🧪 Tipos de Testes Implementados
+##  Tipos de Testes Implementados
 
 ### ✔ Testes de Entrada e Saída
 
@@ -76,7 +76,7 @@ Isso permite testar apenas a lógica da calculadora.
 
 ---
 
-## 📊 Cobertura
+##  Cobertura
 
 Os testes atingiram:
 
@@ -91,7 +91,7 @@ Isso garante que:
 
 ---
 
-## 🚀 Execução dos Testes
+##  Execução dos Testes
 
 ```bash
 python -m unittest discover -s tests -v
@@ -99,7 +99,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## ✅ Conclusão
+##  Conclusão
 
 Os testes de unidade garantem que a calculadora funciona corretamente de forma isolada, cobrindo:
 
