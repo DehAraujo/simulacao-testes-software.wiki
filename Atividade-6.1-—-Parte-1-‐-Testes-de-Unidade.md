@@ -33,21 +33,21 @@ Isso permite testar apenas a lógica da calculadora.
 
 ##  Tipos de Testes Implementados
 
-### ✔ Testes de Entrada e Saída
+###  Testes de Entrada e Saída
 
 * Verificam se os resultados das operações estão corretos
 * Confirmam atualização do último resultado
 
 ---
 
-### ✔ Testes de Tipagem
+###  Testes de Tipagem
 
 * Rejeitam tipos inválidos (string, None)
 * Testam comportamento com booleanos
 
 ---
 
-### ✔ Testes de Limite
+###  Testes de Limite
 
 * Valores próximos de zero
 * Valores muito grandes
@@ -55,21 +55,21 @@ Isso permite testar apenas a lógica da calculadora.
 
 ---
 
-### ✔ Testes Fora do Intervalo
+###  Testes Fora do Intervalo
 
 * Divisão por zero
 * Casos inválidos
 
 ---
 
-### ✔ Testes de Mensagens de Erro
+###  Testes de Mensagens de Erro
 
 * Validação das mensagens retornadas
 * Uso de `assertRaisesRegex`
 
 ---
 
-### ✔ Testes de Fluxo de Controle
+###  Testes de Fluxo de Controle
 
 * Cobertura de todos os caminhos do código
 * Testes para cada condição (`if`)
