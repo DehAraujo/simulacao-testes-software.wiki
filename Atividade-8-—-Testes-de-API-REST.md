@@ -1,5 +1,3 @@
-In# 🌐 Atividade — Testes de API REST
-
 ## 🧪 Exercício 08 — Suíte de Testes para API REST
 
 **Disciplina:** Simulação e Teste de Software (CC8550)
