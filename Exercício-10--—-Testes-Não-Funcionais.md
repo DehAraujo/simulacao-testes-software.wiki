@@ -2,8 +2,9 @@
 
 ##  Testes Não Funcionais
 
-**Disciplina:** Simulação e Teste de Software (CC8550)
-**Curso:** Ciência da Computação – FEI
+**Disciplina:** <br>
+Simulação e Teste de Software (CC8550)<br>
+**Curso:** Ciência da Computação – FEI<br>
 **Professor:** Luciano Rossi
 
 ---
